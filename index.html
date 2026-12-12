@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<button onclick="gerarnumero()">Gerar um número aleatório</button>
+	<button onclick="calcular()">Utilizar a calculadora</button>
+	<button onclick="resto()">Saber o resto de uma divisão</button>
+	<button onclick="incremento()">Incremento/Decremento</button>
+	
+<script>
+function resto(){
+	let num1 = Number(prompt("Primeiro número:"));
+	let num2 = Number(prompt("Segundo número:"));
+	let num3 = num1 % num2;
+	alert("O resto da sua divisão é : " + num3);
+}
+
+function gerarnumero(){
+	let a = Math.floor(Math.random() * 100) + 1;
+	alert(a);
+}
+
+
+function incremento(){
+ let num = Number(prompt("Selecione o número que deseja incrementar ou decrementar:"));
+ let escolha = prompt("Deseja incrementar ou decrementar?");
+ if (escolha.toUpperCase()==="INCREMENTAR"){
+	alert (++num);
+ } else if (escolha.toUpperCase()==="DECREMENTAR"){
+	alert (--num);
+ }
+}
+
+function calcular(){
+   let a = Number(prompt("Primeiro número:"));
+   let b = Number(prompt("Segundo número:"));
+   let c = prompt("Escolha a operação matemática(Digite sem acentos ou caracteres especiais)");
+   let d = c.toUpperCase();
+   
+   let soma = a + b;
+   let subtracao = a - b;
+   let divisao = a / b;
+   let multiplicacao = a * b;
+   
+   let arredondar;
+   let normalbaixo;
+   
+   if (d==="SOMA") {
+	if (Number.isInteger(soma) === false) {
+		arredondar = prompt("O resultado não é inteiro. Deseja arredondar?");
+		if (arredondar.toUpperCase() === "SIM") {
+			normalbaixo = prompt("Deseja arredondar normalmente ou para baixo?");
+		} else if (arredondar.toUpperCase() === "NAO") {
+			alert(soma);
+		}
+		if (normalbaixo.toUpperCase()=== "BAIXO"){
+		   alert(Math.floor(soma));
+		} else if (normalbaixo.toUpperCase()=== "NORMAL"){
+			alert(Math.round(soma));
+		}
+		} else {
+			alert(soma);
+		}
+	}
+	
+   if (d==="SUBTRACAO") {
+	if (Number.isInteger(subtracao) === false) {
+		arredondar = prompt("O resultado não é inteiro. Deseja arredondar?");
+		if (arredondar.toUpperCase() === "SIM") {
+			normalbaixo = prompt("Deseja arredondar normalmente ou para baixo?");
+		} else if (arredondar.toUpperCase() === "NAO") {
+			alert(subtracao);
+		}
+		if (normalbaixo.toUpperCase()=== "BAIXO"){
+		   alert(Math.floor(subtracao));
+		} else if (normalbaixo.toUpperCase()=== "NORMAL"){
+			alert(Math.round(subtracao));
+		}
+		} else {
+			alert(subtracao);
+		}
+	}
+	
+	if (d==="DIVISAO") {
+	if (Number.isInteger(divisao) === false) {
+		arredondar = prompt("O resultado não é inteiro. Deseja arredondar?");
+		if (arredondar.toUpperCase() === "SIM") {
+			normalbaixo = prompt("Deseja arredondar normalmente ou para baixo?");
+		} else if (arredondar.toUpperCase() === "NAO") {
+			alert(divisao);
+		}
+		if (normalbaixo.toUpperCase()=== "BAIXO"){
+		   alert(Math.floor(divisao));
+		} else if (normalbaixo.toUpperCase()=== "NORMAL"){
+			alert(Math.round(divisao));
+		}
+		} else {
+			alert(divisao);
+		}
+	}
+	
+	if (d==="MULTIPLICACAO") {
+	if (Number.isInteger(multiplicacao) === false) {
+		arredondar = prompt("O resultado não é inteiro. Deseja arredondar?");
+		if (arredondar.toUpperCase() === "SIM") {
+			normalbaixo = prompt("Deseja arredondar normalmente ou para baixo?");
+		} else if (arredondar.toUpperCase() === "NAO") {
+			alert(multiplicacao);
+		}
+		if (normalbaixo.toUpperCase()=== "BAIXO"){
+		   alert(Math.floor(multiplicacao));
+		} else if (normalbaixo.toUpperCase()=== "NORMAL"){
+			alert(Math.round(multiplicacao));
+		}
+		} else {
+			alert(multiplicacao);
+		}
+	}
+	}
+
+
+
+
+</script>
+</body>
+</html>
